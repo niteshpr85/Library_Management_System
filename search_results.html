@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+function validateSelection() {
+    let selected = document.querySelector('input[name="book"]:checked');
+    if(!selected) {
+        alert("Please select a book!");
+        return false;
+    }
+    window.location.href="book_issue.html";
+}
+</script>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Search Results</h1>
+
+<div class="container">
+
+<table border="1" width="100%">
+<tr>
+    <th>Select</th>
+    <th>Book Name</th>
+    <th>Author</th>
+</tr>
+<tr>
+    <td><input type="radio" name="book"></td>
+    <td>Java Programming</td>
+    <td>James Gosling</td>
+</tr>
+<tr>
+    <td><input type="radio" name="book"></td>
+    <td>Python Basics</td>
+    <td>Guido Rossum</td>
+</tr>
+</table>
+
+<br>
+<button onclick="validateSelection()">Issue Selected Book</button>
+<a href="transactions.html"><button>Cancel</button></a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function validateUser() {
+            let name = document.getElementById("username").value;
+            let error = document.getElementById("error");
+
+            if(name === "") {
+                error.innerHTML = "User Name is mandatory!";
+                return false;
+            }
+
+            window.location.href = "confirmation.html";
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>User Management</h1>
+
+<div class="container">
+
+    <input type="radio" name="usertype" checked> New User
+    <input type="radio" name="usertype"> Existing User
+    <br><br>
+
+    <input type="text" id="username" placeholder="User Name"><br>
+
+    <div id="error" class="error"></div>
+
+    <button onclick="validateUser()">Submit</button>
+    <a href="maintenance.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>

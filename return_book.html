@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Return Book</title>
+    <link rel="stylesheet" href="style.css">
+   <script>
+function setReturnData() {
+    let returnDate = localStorage.getItem("returnDate");
+    if(returnDate) {
+        document.getElementById("returnDate").value = returnDate;
+    }
+}
+
+function validateReturn() {
+    let serial = document.getElementById("serial").value;
+
+    if(serial === "") {
+        alert("Serial number required!");
+        return false;
+    }
+
+    window.location.href="pay_fine.html";
+}
+
+window.onload = setReturnData;
+</script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Return Book</h1>
+
+<div class="container">
+
+<input type="text" value="Java Programming" readonly><br>
+
+<input type="text" id="serial" placeholder="Enter Serial Number"><br>
+
+Return Date:<br>
+<input type="date" id="returnDate"><br>
+
+<button onclick="validateReturn()">Return Book</button>
+
+</div>
+
+</body>
+</html>

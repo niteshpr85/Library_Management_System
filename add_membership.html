@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Membership</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function validateMembership() {
+            let name = document.getElementById("name").value;
+            let contact = document.getElementById("contact").value;
+            let error = document.getElementById("error");
+
+            if(name === "" || contact === "") {
+                error.innerHTML = "All fields are mandatory!";
+                return false;
+            }
+
+            window.location.href = "confirmation.html";
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Add Membership</h1>
+
+<div class="container">
+    <input type="text" id="name" placeholder="Member Name"><br>
+    <input type="text" id="contact" placeholder="Contact Number"><br>
+
+    Membership Duration:<br>
+    <input type="radio" name="duration" checked> 6 Months
+    <input type="radio" name="duration"> 1 Year
+    <input type="radio" name="duration"> 2 Years
+    <br><br>
+
+    <div id="error" class="error"></div>
+
+    <button onclick="validateMembership()">Submit</button>
+    <a href="maintenance.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>

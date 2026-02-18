@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Available</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function validateSearch() {
+            let name = document.getElementById("bookName").value;
+            let author = document.getElementById("author").value;
+            let error = document.getElementById("error");
+
+            if(name === "" && author === "") {
+                error.innerHTML = "Enter at least one search field!";
+                return false;
+            }
+
+            window.location.href = "search_results.html";
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Search Book</h1>
+
+<div class="container">
+    <input type="text" id="bookName" placeholder="Book Name"><br>
+    <input type="text" id="author" placeholder="Author Name"><br>
+
+    <div id="error" class="error"></div>
+
+    <button onclick="validateSearch()">Search</button>
+    <a href="transactions.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Book</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+function validateUpdateBook() {
+    let name = document.getElementById("bookName").value;
+    let author = document.getElementById("author").value;
+
+    if(name === "" || author === "") {
+        alert("All fields mandatory!");
+        return false;
+    }
+
+    window.location.href="confirmation.html";
+}
+</script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Update Book / Movie</h1>
+<div class="container">
+
+<h2>Update Book</h2>
+
+<input type="text" id="bookName" placeholder="Enter Book Name"><br>
+<input type="text" id="author" placeholder="Enter Author Name"><br>
+
+<button onclick="validateUpdateBook()">Update Book</button>
+
+
+    <a href="maintenance.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>

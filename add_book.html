@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Book</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function validateBook() {
+            let name = document.getElementById("bookName").value;
+            let author = document.getElementById("author").value;
+            let error = document.getElementById("error");
+
+            if(name === "" || author === "") {
+                error.innerHTML = "All fields are mandatory!";
+                return false;
+            }
+
+            window.location.href = "confirmation.html";
+            return false;
+        }
+    </script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Add Book / Movie</h1>
+
+<div class="container">
+
+    <input type="radio" name="type" checked> Book
+    <input type="radio" name="type"> Movie
+    <br><br>
+
+    <input type="text" id="bookName" placeholder="Book/Movie Name"><br>
+    <input type="text" id="author" placeholder="Author/Director"><br>
+
+    <div id="error" class="error"></div>
+
+    <button onclick="validateBook()">Submit</button>
+    <a href="maintenance.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>

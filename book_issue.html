@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Issue</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+    function setDates() {
+        let today = new Date();
+        let todayStr = today.toISOString().split("T")[0];
+
+        document.getElementById("issueDate").value = todayStr;
+        document.getElementById("issueDate").min = todayStr;
+
+        let returnDate = new Date();
+        returnDate.setDate(today.getDate() + 15);
+        document.getElementById("returnDate").value = returnDate.toISOString().split("T")[0];
+    }
+
+    function validateIssue() {
+
+        let bookName = document.getElementById("bookName").value;
+        let issueDate = new Date(document.getElementById("issueDate").value);
+        let returnDate = new Date(document.getElementById("returnDate").value);
+        let today = new Date();
+
+        let diff = (returnDate - issueDate) / (1000*60*60*24);
+
+        if(bookName === "") {
+            alert("Book name required!");
+            return false;
+        }
+
+        if(issueDate < today.setHours(0,0,0,0)) {
+            alert("Issue date cannot be less than today!");
+            return false;
+        }
+
+        if(diff > 15) {
+            alert("Return date cannot exceed 15 days!");
+            return false;
+        }
+
+        localStorage.setItem("returnDate", document.getElementById("returnDate").value);
+
+        window.location.href="confirmation.html";
+    }
+
+    window.onload = setDates;
+    </script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Book Issue</h1>
+
+<div class="container">
+
+<input type="text" id="bookName" value="Java Programming" readonly><br>
+<input type="text" value="James Gosling" readonly><br>
+
+Issue Date:<br>
+<input type="date" id="issueDate"><br>
+
+Return Date:<br>
+<input type="date" id="returnDate"><br>
+
+<textarea placeholder="Remarks (Optional)"></textarea><br>
+
+<button onclick="validateIssue()">Confirm</button>
+
+</div>
+
+</body>
+</html>

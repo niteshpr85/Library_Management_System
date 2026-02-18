@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pay Fine</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+function calculateFine() {
+    let dueDate = new Date(localStorage.getItem("returnDate"));
+    let today = new Date();
+
+    let diff = Math.floor((today - dueDate)/(1000*60*60*24));
+    let fine = diff > 0 ? diff * 10 : 0;
+
+    document.getElementById("fineAmount").innerText = fine;
+    localStorage.setItem("fine", fine);
+}
+
+function validateFine() {
+    let fine = parseInt(localStorage.getItem("fine"));
+    let paid = document.getElementById("paid").checked;
+
+    if(fine > 0 && !paid) {
+        alert("Fine must be paid before confirming!");
+        return false;
+    }
+
+    window.location.href="confirmation.html";
+}
+
+window.onload = calculateFine;
+</script>
+</head>
+<body>
+    <a href="chart.html">View Flow Chart</a>
+<hr>
+
+<h1>Pay Fine</h1>
+
+<div class="container">
+
+<h2>Fine Payment</h2>
+
+<p>Fine Amount: ₹<span id="fineAmount"></span></p>
+
+<input type="checkbox" id="paid"> I have paid the fine<br><br>
+
+<button onclick="validateFine()">Confirm</button>
+
+    <a href="transactions.html"><button>Cancel</button></a>
+</div>
+
+</body>
+</html>
